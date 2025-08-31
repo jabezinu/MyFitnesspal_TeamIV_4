@@ -1,61 +1,194 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Fitness & Nutrition Tracking System - Backend API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive Laravel-based REST API for fitness and nutrition tracking, built following the detailed database design specification.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 🔐 Authentication & Security
+- Custom session-based authentication
+- Account lockout after failed login attempts
+- Secure password hashing
+- Session management with automatic expiry
+- Login attempt tracking
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 👤 User Management
+- Complete user profiles with fitness metrics
+- Goal setting and tracking (weight, calories, macros)
+- Weight check-in history
+- Activity level-based calorie calculations
+- User notifications system
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🍎 Food Tracking
+- Comprehensive food database with categories
+- Detailed nutrition information (calories, protein, carbs, fat, fiber)
+- Food diary with meal categorization
+- Quick food entries for unlisted items
+- User-created food items (pending admin verification)
+- Serving size calculations
 
-## Learning Laravel
+### 💪 Exercise Tracking
+- Exercise database with categories and difficulty levels
+- Separate tracking for cardio and strength training
+- Detailed workout logging (sets, reps, weights, duration)
+- Calorie burn calculations
+- Quick exercise entries
+- Muscle group targeting
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 📊 Analytics & Dashboard
+- Daily nutrition summaries
+- Progress tracking over time
+- Goal achievement monitoring
+- Weekly progress reports
+- Exercise statistics
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 🛡️ Admin Features
+- User management and status control
+- Content moderation (food items, exercises)
+- System analytics
+- Settings management
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Technical Stack
 
-## Laravel Sponsors
+- **Framework**: Laravel 12
+- **Database**: SQLite (configurable to MySQL/PostgreSQL)
+- **Authentication**: Custom session-based auth
+- **API**: RESTful JSON API
+- **Architecture**: MVC with comprehensive relationships
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Database Design
 
-### Premium Partners
+The system implements a robust database schema with 15+ tables covering:
+- User management and authentication
+- Food categories, items, and diary entries
+- Exercise categories, database, and workout logs
+- Progress tracking and analytics
+- Security and session management
+- Admin and notification systems
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Quick Start
+
+### Prerequisites
+- PHP 8.2+
+- Composer
+- SQLite (or MySQL/PostgreSQL)
+
+### Installation
+
+1. **Clone and setup**
+   ```bash
+   cd backend
+   composer install
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+2. **Database setup**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+3. **Start the server**
+   ```bash
+   php artisan serve
+   ```
+
+The API will be available at `http://localhost:8000/api`
+
+### Initial Data
+
+The system comes pre-seeded with:
+- 10 food categories (Fruits, Vegetables, Proteins, etc.)
+- 8 exercise categories (Running, Weight Training, Cycling, etc.)
+
+## API Documentation
+
+See [API_DOCUMENTATION.md](API_DOCUMENTATION.md) for complete endpoint documentation.
+
+### Quick Test
+
+Register a new user:
+```bash
+curl -X POST http://localhost:8000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "test@example.com",
+    "password": "password123",
+    "password_confirmation": "password123",
+    "first_name": "Test",
+    "last_name": "User",
+    "date_of_birth": "1990-01-01",
+    "gender": "male",
+    "height_cm": 175,
+    "activity_level": "moderately_active"
+  }'
+```
+
+## Key Features Implementation
+
+### 🔄 Automatic Calculations
+- BMR (Basal Metabolic Rate) using Mifflin-St Jeor equation
+- Daily calorie needs based on activity level
+- Nutrition calculations based on serving amounts
+- Progress tracking with historical data
+
+### 🛡️ Security Features
+- Password hashing with bcrypt
+- Account lockout after 5 failed attempts
+- Session expiry and management
+- IP and user agent tracking
+- Admin role separation
+
+### 📈 Performance Optimizations
+- Strategic database indexing
+- Efficient query relationships
+- Paginated responses
+- Optimized nutrition calculations
+
+### 🎯 Data Integrity
+- Foreign key constraints
+- Validation at multiple levels
+- Unique constraints where needed
+- Soft deletes for user data
+
+## Architecture Highlights
+
+### Models & Relationships
+- **User**: Central model with relationships to all user data
+- **Food System**: Categories → Items → Diary Entries
+- **Exercise System**: Categories → Database → Workout Entries
+- **Progress Tracking**: Goals, Weight Check-ins, Analytics
+
+### Controllers
+- **AuthController**: Registration, login, session management
+- **UserController**: Profile, goals, weight tracking
+- **FoodController**: Food database, diary management
+- **ExerciseController**: Exercise database, workout logging
+- **DashboardController**: Analytics and progress reports
+
+### Middleware
+- **SessionAuth**: Custom session-based authentication
+- **AdminAuth**: Admin role verification
+
+## Scalability Considerations
+
+- **Database**: Designed for partitioning by date
+- **API**: RESTful design supports microservices
+- **Caching**: Ready for Redis/Memcached integration
+- **Queues**: Background job processing capability
+
+## Future Enhancements
+
+- Social features (friends, sharing)
+- Premium subscriptions
+- Mobile push notifications
+- Advanced analytics and ML insights
+- Integration with fitness devices
+- Meal planning and recipes
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+This backend is designed to work with dedicated frontend and mobile applications. The API provides comprehensive endpoints for all fitness tracking functionality while maintaining security and performance standards.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT License - Built for Team IV Fitness Tracking Project
